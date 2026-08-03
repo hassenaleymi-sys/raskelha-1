@@ -1,0 +1,8 @@
+{
+  "name": "Remix رسكلها - Raskelha",
+  "description": "منصة رقمية تونسية لتثمين النفايات القابلة منزلية القابلة لرسكلة وربط برباش بالمواطن وجمع من مصدر ",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

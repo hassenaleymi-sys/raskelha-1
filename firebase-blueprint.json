@@ -1,0 +1,69 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Registered citizen, barbach, or shop user account",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "User Auth UID" },
+        "name": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 100 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "role": { "type": "string", "enum": ["citizen", "barbach", "shop"] },
+        "cin": { "type": "string", "maxLength": 20 },
+        "taxId": { "type": "string", "maxLength": 50 },
+        "state": { "type": "string", "maxLength": 50 },
+        "delegation": { "type": "string", "maxLength": 50 },
+        "points": { "type": "number" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["uid", "name", "email", "role"]
+    },
+    "CollectionRequest": {
+      "title": "CollectionRequest",
+      "description": "Recycling collection request submitted by citizen",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 50 },
+        "citizenName": { "type": "string", "maxLength": 100 },
+        "citizenPhone": { "type": "string", "maxLength": 20 },
+        "address": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["pending", "collected", "in-progress"] },
+        "userId": { "type": "string", "maxLength": 100 },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "citizenName", "address", "status"]
+    },
+    "ShopProduct": {
+      "title": "ShopProduct",
+      "description": "Coupon or gift product offered by shop",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 50 },
+        "shopName": { "type": "string", "maxLength": 100 },
+        "title": { "type": "string", "maxLength": 100 },
+        "discount": { "type": "string", "maxLength": 50 },
+        "couponCode": { "type": "string", "maxLength": 50 },
+        "totalCoupons": { "type": "number" },
+        "points": { "type": "number" },
+        "subtitle": { "type": "string", "maxLength": 150 },
+        "userId": { "type": "string", "maxLength": 100 }
+      },
+      "required": ["id", "shopName", "title", "points"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Stores user profiles including role, points and contact details"
+    },
+    "requests/{requestId}": {
+      "schema": "CollectionRequest",
+      "description": "Stores recycling collection requests"
+    },
+    "shopProducts/{productId}": {
+      "schema": "ShopProduct",
+      "description": "Stores shop reward coupons and offers"
+    }
+  }
+}
